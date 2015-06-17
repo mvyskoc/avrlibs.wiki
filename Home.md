@@ -9,7 +9,8 @@ The most valuable part of this library is `avrio.h` library where you can work w
 This wiki is the main source of documentation for avrlibs project. 
 
 # Quick Links
-* [BASE](base/readme.md) - functions needed in almost every project
+
+* [[BASE|BASE-Library]] - functions needed in almost every project
 * [LCD_HD44780](LCD_HD44780/readme.md)  communication with alphanumerical liquid crystal displays (LCDs) based on the Hitachi HD44780 (or a compatible for example St7066) chipset.
 
 
