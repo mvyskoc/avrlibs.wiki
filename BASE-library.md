@@ -25,7 +25,7 @@ There are two kind of functions in the library:
 
  1. Static (macro) functions written by capital letters (PINMODE, DIGITAL_WRITE, DIGITAL_READ), where all input parameters must be constants - known at compile time.
 
- 2. Dynamic functions written by lower case (pinMode, digitalWrite, digitalRead) which are more versatile but much more compute demanding. These functions are simillar to Arduino functions, but they don't do any verification which Arduion does (checking existence and type of the pin TIMER, PWM, handle interrupts, ...)
+ 2. Dynamic functions written by lower case (pinMode, digitalWrite, digitalRead) which are more versatile but more compute demanding. These functions are simillar to Arduino functions, but they don't do any verification which Arduion does (checking existence and type of the pin TIMER, PWM, handle interrupts, ...)
 
 **Example:**
 Write HIGH value to pins PB0, PD0, PD1, PD2.
@@ -36,12 +36,12 @@ uint8_t h_value = 1;
 DIGITAL_WRITE(ioPB0, HIGH);
 digitalWrite(ioPD0, HIGH);    //dynamic function
 digitalWrite(pin, HIGH);      //dynamic function 
-DIGITAL_WRITE(pin, HIGH);     //ERROR - cannot use macro function. Pin is not constant. 
-DIGITAL_WRITE(ioPD2, value);  //OK - value can be variable. 
+DIGITAL_WRITE(pin, HIGH);     //ERROR - macro cannot be function because pin variable. 
+DIGITAL_WRITE(ioPD2, value);  //this is OK 
 ```
 ### The performance and the benefits:
 `DIGITAL_WRITE` macro is very sophisticated function. You can set up to 8 IO pins in one command. In this case, the pins belonging to one register port are set or clear in one bit-mask manipulation.
-If you setup only one pin for example with DIGITAL_WRITE(ioPB0, HIGH);. The macro is expanded to assembler instruction sbi, cbi. (If the memory address of port register is higher than 0x0F than the bit-mask manipulation is automatically used.)
+If you will setup only one pin than the assembler instruction sbi, cbi is used. (If the memory address of port register is higher than 0x0F than the bit-mask manipulation is used.)
 
 **Example of macro expanding:**
 DIGITAL_WRITE(ioPB0, ioPB1, ioPB7, ioPD0, ioPD3, ioPC1, HIGH)
@@ -85,12 +85,12 @@ Pin numbers are in format PPPPPBBB, where:
  * BBB is bit number - number 0 - 7
 
 <a name="AVRTIME"></a>
-## AVRTIME - simple time seasurement
+## AVRTIME - simple time measurement
 Time measurement based on counting number of timer interrupt overflow. For this purpuse in `avrtime.c` is defined unsigned 16-bit global variable `time0`. You must increase value of `time0` in timer overflow interrupt routine.
 Now when you want to repeat some event for example every 500 milliseconds you will count difference between `time0` and its previous value for example `last_time`. When `time0 - last_time > millis(500)` you will run your event. Finally you must not forget at the end of event update `last_time = time0`. 
 There are two simillar functions `millis` and `micros`, which compute change of `time0` for given time in milliseconds resp. microsseconds. The change is compute from knowledge of processor frequency `F_CPU` and timer prescaler value `CLK_DIV`.
 
-**Example - LED Blinking:**
+**Example:** LED Blinking:
 ```c
 #define F_CPU 8000000UL
 #define CLK_DIV 8
@@ -129,5 +129,3 @@ int main(void)
     return 0;
 }
 ```
-
-
